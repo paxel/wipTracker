@@ -23,10 +23,10 @@ env:
 
 jobs:
   vulns:
-    uses: paxel/gates/.github/workflows/vulns.yml@ba23cabf3ca13ea19f2100ba319869768209a7ce # v1.1.2
+    uses: paxel/gates/.github/workflows/vulns.yml@ccb900ba534004ed8bb410f1f48c4097d9a9f530 # v1.3.0
 
   rust:
-    uses: paxel/gates/.github/workflows/rust.yml@ba23cabf3ca13ea19f2100ba319869768209a7ce # v1.1.2
+    uses: paxel/gates/.github/workflows/rust.yml@ccb900ba534004ed8bb410f1f48c4097d9a9f530 # v1.3.0
     with:
       # What eframe, the beeper and the idle probe link against; lavapipe from
       # mesa-vulkan-drivers is the software Vulkan device of the render tests; Xvfb, openbox
@@ -71,6 +71,6 @@ jobs:
 
   sonar:
     needs: rust
-    uses: paxel/gates/.github/workflows/sonar.yml@ba23cabf3ca13ea19f2100ba319869768209a7ce # v1.1.2
+    uses: paxel/gates/.github/workflows/sonar.yml@ccb900ba534004ed8bb410f1f48c4097d9a9f530 # v1.3.0
     secrets:
       sonar-token: ${{ secrets.SQ_TOKEN }}
