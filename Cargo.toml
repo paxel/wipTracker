@@ -35,10 +35,10 @@ allow_attributes = "deny"
 
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
-eframe = "0.37"
-egui = "0.37"
+eframe = "0.38"
+egui = "0.38"
 notify-rust = "4.18.0"
-redb = "4"
+redb = "5"
 # Only to convert a state file an older wipTracker wrote: redb 3 and later refuse the
 # format redb 2 wrote by default, and `Database::upgrade` of redb 2.6 is the one way across.
 redb2 = { package = "redb", version = "2.6" }
@@ -65,14 +65,14 @@ objc2-foundation = { version = "0.3", default-features = false, features = ["std
 
 # `EnumDisplayMonitors`, which says where the monitors are.
 [target.'cfg(target_os = "windows")'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Graphics_Gdi"] }
 
 [dev-dependencies.tempfile]
 version = "3"
 
 [dev-dependencies]
 serde_json = "1"
-egui_kittest = { version = "0.37", features = ["wgpu", "eframe"] }
+egui_kittest = { version = "0.38", features = ["wgpu", "eframe"] }
 
 # The X11 desktop integration tests read window states straight off the server.
 [target.'cfg(target_os = "linux")'.dev-dependencies]
