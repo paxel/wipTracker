@@ -59,8 +59,8 @@ crate's, which the root `Cargo.lock` covers, plus libfuzzer-sys, which is not sc
 
 **Required checks.** The ruleset on `summer` requires the shared Rust gate with its Windows
 and macOS builds, the OSV gate, SonarQube Cloud, the packaging check and both CodeQL
-analyses. Dependabot's pull requests need `SQ_TOKEN` among the Dependabot secrets for the
-SonarQube Cloud check.
+analyses. The SonarQube Cloud job needs no stored token since gates 1.8.0
+([gate-1072](https://github.com/paxel/gates/issues/107)).
 
 ## Consequences
 

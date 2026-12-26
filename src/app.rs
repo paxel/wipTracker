@@ -152,7 +152,11 @@ fn install_theme(ctx: &egui::Context) {
 
     // Tooltips are reference material, not part of the interaction: they should only
     // appear once the pointer has clearly settled, not while passing over a button.
-    ctx.all_styles_mut(|style| style.interaction.tooltip_delay = 2.0);
+    ctx.all_styles_mut(|style| {
+        style.interaction.tooltip_delay = 2.0;
+        // The menu window's height and its rows are laid out for this gap (egui 0.38 widened it).
+        style.spacing.item_spacing.y = 3.0;
+    });
 
     let palette = theme::current();
     let mut visuals = if palette.light {
